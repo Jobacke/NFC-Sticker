@@ -333,6 +333,44 @@
     document.getElementById("copyUrlBtn").addEventListener("click", () => {
       copyToClipboard(window.location.href, "Link kopiert");
     });
+
+    async function applyUpdateAndReload() {
+      try {
+        if ("caches" in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map((k) => caches.delete(k)));
+        }
+        if ("serviceWorker" in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          await Promise.all(regs.map((r) => r.update().catch(() => {})));
+        }
+      } catch {}
+      const u = new URL(window.location.href);
+      u.searchParams.set("_r", String(Date.now()));
+      window.location.replace(u.toString());
+    }
+
+    const versionBadge = document.getElementById("versionBadge");
+    if (versionBadge) {
+      versionBadge.style.cursor = "pointer";
+      versionBadge.addEventListener("click", async () => {
+        const localVer = String(cfg.version || "1.0.4");
+        try {
+          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const remoteVer = data && typeof data.version === "string" ? data.version.trim() : "";
+          if (remoteVer && remoteVer !== localVer) {
+            showToast(`Neue Version v${remoteVer} gefunden – wird geladen…`);
+            setTimeout(applyUpdateAndReload, 500);
+          } else {
+            showToast(`✓ Version v${localVer} ist aktuell!`);
+          }
+        } catch {
+          showToast(`Installiert: v${localVer} (Update-Check offline nicht möglich)`);
+        }
+      });
+    }
   }
 
   function registerServiceWorker() {
