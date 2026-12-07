@@ -1,4 +1,4 @@
-const CACHE_NAME = "nfc-card-v1.0.5";
+const CACHE_NAME = "nfc-card-v1.1.0";
 const ASSETS = [
   "./",
   "./index.html",

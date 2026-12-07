@@ -354,7 +354,7 @@
     }
 
     const checkNfcUpdate = async () => {
-      const localVer = String(cfg.version || "1.0.5");
+      const localVer = String(cfg.version || "1.1.0");
       try {
         const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
