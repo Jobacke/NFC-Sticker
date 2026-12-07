@@ -184,7 +184,10 @@
     document.querySelector(".footer-brand").textContent = fullName;
 
     const versionStr = cfg.version ? `v${cfg.version}` : "v1.0.0";
-    document.getElementById("versionBadge").textContent = versionStr;
+    const vb = document.getElementById("versionBadge");
+    if (vb) vb.textContent = versionStr;
+    const hvb = document.getElementById("headerVersionBadge");
+    if (hvb) hvb.textContent = versionStr;
 
     // Optionales Profilbild statt Monogramm
     const avatarImg = document.getElementById("avatarImg");
@@ -350,27 +353,30 @@
       window.location.replace(u.toString());
     }
 
-    const versionBadge = document.getElementById("versionBadge");
-    if (versionBadge) {
-      versionBadge.style.cursor = "pointer";
-      versionBadge.addEventListener("click", async () => {
-        const localVer = String(cfg.version || "1.0.4");
-        try {
-          const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
-          if (!res.ok) throw new Error("HTTP " + res.status);
-          const data = await res.json();
-          const remoteVer = data && typeof data.version === "string" ? data.version.trim() : "";
-          if (remoteVer && remoteVer !== localVer) {
-            showToast(`Neue Version v${remoteVer} gefunden – wird geladen…`);
-            setTimeout(applyUpdateAndReload, 500);
-          } else {
-            showToast(`✓ Version v${localVer} ist aktuell!`);
-          }
-        } catch {
-          showToast(`Installiert: v${localVer} (Update-Check offline nicht möglich)`);
+    const checkNfcUpdate = async () => {
+      const localVer = String(cfg.version || "1.0.5");
+      try {
+        const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const remoteVer = data && typeof data.version === "string" ? data.version.trim() : "";
+        if (remoteVer && remoteVer !== localVer) {
+          showToast(`Neue Version v${remoteVer} gefunden – wird geladen…`);
+          setTimeout(applyUpdateAndReload, 500);
+        } else {
+          showToast(`✓ Version v${localVer} ist aktuell!`);
         }
-      });
-    }
+      } catch {
+        showToast(`Installiert: v${localVer} (Update-Check offline nicht möglich)`);
+      }
+    };
+    ["headerVersionBadge", "versionBadge"].forEach((id) => {
+      const node = document.getElementById(id);
+      if (node) {
+        node.style.cursor = "pointer";
+        node.addEventListener("click", checkNfcUpdate);
+      }
+    });
   }
 
   function registerServiceWorker() {

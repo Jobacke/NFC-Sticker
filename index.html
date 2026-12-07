@@ -32,15 +32,18 @@
     <article class="card" aria-label="Digitale Visitenkarte">
       <!-- Top Bar -->
       <header class="card-topbar">
-        <span class="nfc-pill">
-          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
-            <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
-            <path d="M12.91 4.1a16.09 16.09 0 0 1 0 15.8"/>
-            <path d="M16.37 2a20.42 20.42 0 0 1 0 20"/>
-          </svg>
-          <span>NFC Visitenkarte</span>
-        </span>
+        <div style="display:flex;align-items:center;gap:8px;min-width:0">
+          <span class="nfc-pill">
+            <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 8.32a7.43 7.43 0 0 1 0 7.36"/>
+              <path d="M9.46 6.21a11.76 11.76 0 0 1 0 11.58"/>
+              <path d="M12.91 4.1a16.09 16.09 0 0 1 0 15.8"/>
+              <path d="M16.37 2a20.42 20.42 0 0 1 0 20"/>
+            </svg>
+            <span>NFC Visitenkarte</span>
+          </span>
+          <span class="version-badge" id="headerVersionBadge" role="button" tabindex="0" title="Tippen zum Prüfen &amp; Laden neuer Versionen" style="cursor:pointer">v1.0.5</span>
+        </div>
 
         <div class="topbar-actions">
           <button type="button" class="icon-btn" id="qrBtn" aria-label="QR-Code anzeigen" title="QR-Code anzeigen">
@@ -139,7 +142,7 @@
       <footer class="card-footer">
         <span class="footer-brand">Johannes Backhaus</span>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <span class="version-badge" id="versionBadge" role="button" tabindex="0" title="Tippen zum Prüfen &amp; Laden neuer Versionen" style="cursor:pointer">v1.0.4</span>
+        <span class="version-badge" id="versionBadge" role="button" tabindex="0" title="Tippen zum Prüfen &amp; Laden neuer Versionen" style="cursor:pointer">v1.0.5</span>
       </footer>
     </article>
   </main>
